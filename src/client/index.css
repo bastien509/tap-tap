@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Bungee';
+  src: url('/fonts/Bungee-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --paper: #fff6e5;
+  --paper-2: #fbe9c8;
+  --card: #ffffff;
+  --ink: #1b1b1f;
+  --ink-soft: #5b5650;
+  --line: #eadbbd;
+  --road: #d3c8b4;
+  --road-edge: #b9ab92;
+  --road-paint: #fffdf7;
+  --block-shadow: rgba(60, 40, 10, 0.18);
+  --blue: #00209f;
+  --red: #d21034;
+  --yellow: #f5c518;
+  --green: #14a05a;
+  --teal: #0fa3b1;
+  --coral: #ff6b4a;
+  --mud: #9a6b3c;
+  --focus: #0fa3b1;
+  --accent: var(--blue);
+  --cta: var(--red);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #15120f;
+    --paper-2: #221d18;
+    --card: #1f1b17;
+    --ink: #f7f1e6;
+    --ink-soft: #c9bfae;
+    --line: #3a332b;
+    --road: #3a342c;
+    --road-edge: #2a251f;
+    --road-paint: #5a5146;
+    --block-shadow: rgba(0, 0, 0, 0.45);
+    --accent: var(--yellow);
+    --mud: #7a5530;
+    color-scheme: dark;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.display {
+  font-family: 'Bungee', ui-rounded, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Painted tap-tap stripes used under titles and on cards */
+.stripes {
+  background: repeating-linear-gradient(90deg, var(--red) 0 18px, var(--yellow) 18px 36px, var(--blue) 36px 54px, var(--green) 54px 72px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:focus-visible,
+.icon-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.btn-cta {
+  background: var(--cta);
+  color: #fff;
+  box-shadow: 0 4px 0 #8f0a23;
+}
+.btn-cta:hover {
+  filter: brightness(1.06);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+.btn-soft {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+}
+.icon-btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* Board animation */
+.bus {
+  transition: transform 140ms ease-out;
+}
+.bus-shake {
+  animation: shake 260ms ease;
+}
+@keyframes shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -6px 0;
+  }
+  75% {
+    translate: 6px 0;
+  }
+}
+.rider-wait {
+  animation: bob 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.pop {
+  animation: pop 420ms ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fadein 260ms ease-out both;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.coach {
+  animation: fadein 260ms ease-out both;
+}
+
+.rain {
+  animation: rain 0.9s linear infinite;
+}
+@keyframes rain {
+  from {
+    transform: translate(0, -40px);
+  }
+  to {
+    transform: translate(-16px, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus {
+    transition: none;
+  }
+  .rider-wait,
+  .pop,
+  .fade-in,
+  .coach,
+  .bus-shake,
+  .rain {
+    animation: none;
+  }
+}
