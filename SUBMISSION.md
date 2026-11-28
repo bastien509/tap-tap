@@ -9,7 +9,7 @@
 - Demo subreddit (public, < 200 members): r/________
 - Demo post: https://www.reddit.com/r/________/comments/________
 - Video (YouTube, public, < 1 min): ________
-- Code: https://github.com/bastien509/________
+- Code: https://github.com/bastien509/tap-tap
 
 ## Tagline
 
