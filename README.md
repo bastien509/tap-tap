@@ -85,3 +85,8 @@ npm run dev         # playtest on Reddit
 ```
 
 The local test server (`tools/mock-server.ts`) runs the real API with in-memory storage and fake drivers. It is not part of the app.
+
+## Credits and licence
+
+Tap-Tap is released under the MIT licence (see `LICENSE`).
+The project started from Reddit's [devvit-template-react](https://github.com/reddit/devvit-template-react) (BSD-3-Clause, © Reddit Inc.); its build setup (Vite, TypeScript configs) remains. The Bungee font is under the SIL Open Font License 1.1.
