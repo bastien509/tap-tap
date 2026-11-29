@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tap-Tap demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: Bungee; src: url('Bungee-Regular.ttf'); }
+:root { --red:#D21034; --blue:#00209F; --yellow:#F5C518; --green:#14A05A; --teal:#0FA3B1; --coral:#FF6B4A; --ink:#1b1b1f; --muted:#5b5650; --paper:#FFF6E5; --line:#eadbbd; }
+* { box-sizing:border-box; margin:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); font-family:Manrope,sans-serif; color:var(--ink); }
+#stage { position:relative; width:1920px; height:1080px; overflow:hidden;
+  background: radial-gradient(1100px 650px at 88% -8%, rgba(245,197,24,.28), transparent 60%), radial-gradient(900px 600px at -5% 110%, rgba(0,32,159,.10), transparent 60%), var(--paper); }
+.stripes { background: repeating-linear-gradient(90deg, var(--red) 0 60px, var(--yellow) 60px 120px, var(--blue) 120px 180px, var(--green) 180px 240px); }
+#topbar { position:absolute; left:0; right:0; top:0; height:14px; }
+.scene { position:absolute; inset:0; opacity:0; will-change:opacity, transform; }
+.abs { position:absolute; }
+.bungee { font-family:Bungee, sans-serif; letter-spacing:.01em; }
+.kicker { font-weight:800; font-size:24px; letter-spacing:.16em; text-transform:uppercase; color:var(--red); }
+.title { font-family:Bungee; font-size:74px; line-height:1.02; }
+.title em { font-style:normal; color:var(--red); }
+.sub { font-weight:700; font-size:32px; color:var(--muted); line-height:1.35; }
+/* phone */
+.phone { position:absolute; width:420px; height:892px; padding:14px; border-radius:62px; background:#141218; box-shadow:0 44px 90px rgba(40,25,5,.32), inset 0 0 0 2px #3a3540; }
+.phone .scr { position:relative; width:100%; height:100%; border-radius:48px; overflow:hidden; background:var(--paper); }
+.phone video, .phone img { position:absolute; left:0; top:0; width:100%; height:auto; transform-origin:0 0; }
+.phone .cam { position:absolute; top:12px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#141218; z-index:5; }
+.tag { position:absolute; padding:6px 12px; border-radius:10px; background:rgba(27,27,31,.78); color:#fff; font-weight:700; font-size:16px; z-index:6; white-space:nowrap; }
+/* callouts & chips */
+.callout { position:absolute; display:flex; align-items:center; gap:18px; padding:18px 26px; border-radius:22px; background:#fff; border:3px solid var(--ink); box-shadow:0 18px 40px rgba(40,25,5,.16); font-weight:800; font-size:34px; white-space:nowrap; }
+.callout .ic { font-size:40px; }
+.callout small { display:block; font-size:22px; color:var(--muted); font-weight:700; margin-top:2px; }
+.chip { display:inline-flex; align-items:center; gap:12px; padding:12px 22px; border-radius:999px; background:#fff; border:2px solid var(--line); font-weight:800; font-size:26px; box-shadow:0 8px 22px rgba(40,25,5,.08); white-space:nowrap; }
+.chip b { font-family:Bungee; font-weight:400; color:var(--red); }
+.flair { display:inline-flex; align-items:center; gap:10px; padding:10px 20px; border-radius:999px; background:var(--yellow); color:#1b1b1f; font-weight:800; font-size:28px; box-shadow:0 10px 24px rgba(40,25,5,.15); }
+.ring { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:6px solid var(--teal); box-shadow:0 0 0 10px rgba(15,163,177,.22); z-index:7; }
+/* code */
+.code { position:absolute; background:#17151b; color:#efe9df; border-radius:26px; padding:30px 34px; font-family:'JetBrains Mono',monospace; font-size:22px; line-height:1.6; box-shadow:0 30px 70px rgba(40,25,5,.3); white-space:pre; }
+.code .k { color:var(--yellow); } .code .s { color:#8fd3a8; } .code .c { color:#8c8478; } .code .h { background:rgba(245,197,24,.18); border-radius:6px; }
+.file { font-family:Manrope; font-weight:800; font-size:16px; letter-spacing:.1em; text-transform:uppercase; color:#9a9184; margin-bottom:10px; }
+.card { position:absolute; background:#fff; border-radius:26px; border:2px solid var(--line); box-shadow:0 26px 60px rgba(40,25,5,.13); }
+/* captions + chapters */
+#cap { position:absolute; left:50%; bottom:70px; transform:translateX(-50%); max-width:1500px; text-align:center; font-weight:700; font-size:31px; line-height:1.3; color:#fff; background:rgba(27,27,31,.84); padding:12px 26px; border-radius:16px; opacity:0; z-index:20; }
+#chapters { position:absolute; left:120px; right:120px; bottom:26px; display:flex; gap:14px; opacity:0; z-index:20; }
+#chapters .ch { flex:1; }
+#chapters .tr { height:6px; border-radius:6px; background:rgba(27,27,31,.12); overflow:hidden; }
+#chapters .tr i { display:block; height:100%; width:0; background:var(--red); }
+#chapters .nm { margin-top:6px; font-weight:800; font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+#fade { position:absolute; inset:0; background:#141218; opacity:0; pointer-events:none; z-index:30; }
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="topbar" class="stripes"></div>
+
+<!-- S1 hook -->
+<div class="scene" id="s1">
+  <div class="abs" id="s1city" style="left:1080px; top:150px; width:700px; height:700px; border-radius:40px; overflow:hidden; box-shadow:0 40px 90px rgba(40,25,5,.25); transform:rotate(-4deg);">
+    <img src="stills/splash_still.png" style="position:absolute; left:-30px; top:-235px; width:760px;">
+  </div>
+  <div class="abs" style="left:150px; top:250px;">
+    <div class="kicker" id="s1k">Port-au-Prince · every morning</div>
+    <div class="bungee" id="s1logo" style="font-size:190px; line-height:1; margin-top:18px;">TAP-<span style="color:var(--red)">TAP</span></div>
+    <div class="stripes" id="s1bar" style="height:18px; width:760px; border-radius:9px; margin-top:16px; transform-origin:0 50%;"></div>
+    <div class="sub" id="s1a" style="margin-top:40px; font-size:40px; color:var(--ink);">🚏 Who do you pick up first?</div>
+    <div class="sub" id="s1b" style="margin-top:14px; font-size:40px; color:var(--ink);">⛽ How do you get everyone home<br>without wasting gas?</div>
+  </div>
+</div>
+
+<!-- S2 daily on Reddit -->
+<div class="scene" id="s2">
+  <div class="phone" id="s2p" style="left:250px; top:96px;"><div class="scr"><div class="cam"></div>
+    <img id="s2img" src="stills/splash_still.png" style="width:392px;">
+  </div></div>
+  <div class="abs" style="left:800px; top:170px; width:1000px;">
+    <div class="kicker" id="s2k">A daily game on Reddit</div>
+    <div class="title" id="s2t" style="margin-top:14px;">One new city.<br><em>Every day.</em></div>
+    <div class="sub" id="s2s" style="margin-top:22px;">The same streets for the whole community, posted automatically each morning.</div>
+    <div id="s2days" style="margin-top:34px; display:flex; flex-wrap:wrap; gap:14px; max-width:960px;">
+      <span class="chip"><b>MON</b> Morning Run</span><span class="chip"><b>TUE</b> Market Day</span><span class="chip"><b>WED</b> One-Way</span>
+      <span class="chip"><b>THU</b> Rainy Season</span><span class="chip"><b>FRI</b> Carnival Night</span><span class="chip"><b>SAT</b> Big Haul</span>
+      <span class="chip"><b>SUN</b> Community route</span>
+    </div>
+  </div>
+</div>
+
+<!-- S3 play -->
+<div class="scene" id="s3">
+  <div class="phone" id="s3p" style="left:250px; top:96px;"><div class="scr"><div class="cam"></div>
+    <video id="v3a" src="px/play.mp4" muted preload="auto" style="width:392px;"></video>
+    <video id="v3b" src="px/full.mp4" muted preload="auto" style="width:392px; opacity:0;"></video>
+    <video id="v3c" src="px/stall.mp4" muted preload="auto" style="width:392px; opacity:0;"></video>
+    <div class="tag" id="s3tag" style="right:14px; top:54px;">2× speed</div>
+  </div></div>
+  <div class="abs" style="left:800px; top:120px;">
+    <div class="kicker" id="s3k">How to play</div>
+    <div class="title" id="s3t" style="margin-top:12px; font-size:64px;">Bring everyone home.</div>
+  </div>
+  <div class="callout" id="c31" style="left:800px; top:330px;"><span class="ic">👆</span><div>Drag the tap-tap<small>street by street</small></div></div>
+  <div class="callout" id="c32" style="left:800px; top:480px;"><span class="ic">💺</span><div>Only 2 seats<small>a full bus leaves riders waiting</small></div></div>
+  <div class="callout" id="c33" style="left:800px; top:630px;"><span class="ic">🟤</span><div>Mud ×2 · arrows one-way<small>every city has its own traps</small></div></div>
+  <div class="callout" id="c34" style="left:800px; top:780px; border-color:var(--red);"><span class="ic">⛽</span><div>Fuel runs out<small>undo is free, burned fuel is not</small></div></div>
+</div>
+
+<!-- S4 together -->
+<div class="scene" id="s4">
+  <div class="phone" id="s4p" style="left:250px; top:96px;"><div class="scr"><div class="cam"></div>
+    <video id="v4" src="px/play.mp4" muted preload="auto" style="width:392px;"></video>
+    <div class="tag" id="s4tag" style="left:14px; bottom:16px;">test server · simulated drivers</div>
+  </div></div>
+  <div class="abs" style="left:800px; top:150px; width:1050px;">
+    <div class="kicker" id="s4k">Then the whole community</div>
+    <div class="title" id="s4t" style="margin-top:12px;">The city <em>lights up.</em></div>
+    <div class="sub" id="s4s" style="margin-top:18px;">Every route driven today, on one live heat map.</div>
+  </div>
+  <div class="callout" id="c41" style="left:800px; top:500px;"><span class="ic">🔥</span><div>Heat map of every driver<small>updates live as others finish</small></div></div>
+  <div class="callout" id="c42" style="left:800px; top:650px;"><span class="ic">🏁</span><div>Rank, par and first-try stats<small>how the whole city drove</small></div></div>
+  <div class="callout" id="c43" style="left:800px; top:800px; border-color:var(--red);"><span class="ic">💬</span><div>Share to the comments<small>one tap, no spoilers</small></div></div>
+</div>
+
+<!-- S5 UGC -->
+<div class="scene" id="s5">
+  <div class="phone" id="s5p" style="left:250px; top:96px;"><div class="scr"><div class="cam"></div>
+    <video id="v5" src="px/editor.mp4" muted preload="auto" style="width:392px;"></video>
+    <div class="tag" style="right:14px; top:54px;">2× speed</div>
+  </div></div>
+  <div class="abs" style="left:800px; top:150px; width:1050px;">
+    <div class="kicker" id="s5k">Made by the community</div>
+    <div class="title" id="s5t" style="margin-top:12px;">Players build<br><em>the city.</em></div>
+  </div>
+  <div class="abs" id="s5f" style="left:800px; top:500px;"><span class="flair">🚌 Captain · 7-day streak</span><div class="sub" style="font-size:24px; margin-top:10px;">Streaks and perfect routes earn user flair</div></div>
+  <div class="callout" id="c51" style="left:800px; top:640px;"><span class="ic">🛠️</span><div>Route builder<small>every map proven solvable, par computed</small></div></div>
+  <div class="callout" id="c52" style="left:800px; top:790px; border-color:var(--red);"><span class="ic">⬆️</span><div>Most upvoted → Community Sunday<small>credited to its maker</small></div></div>
+</div>
+
+<!-- S6 proof -->
+<div class="scene" id="s6">
+  <div class="abs" style="left:150px; top:110px;">
+    <div class="kicker" id="s6k">Built on Devvit Web</div>
+    <div class="title" id="s6t" style="margin-top:12px; font-size:66px;">Fair puzzles. <em>No cheating.</em></div>
+  </div>
+  <div class="code" id="s6c" style="left:150px; top:300px; width:980px;"><div class="file">src/shared/engine.ts · exact par</div><span class="c">// Dijkstra over bus position × every rider's state</span>
+<span class="k">export function</span> solve(p: Puzzle): Solution {
+  <span class="c">// each rider: 0 waiting · 1 on board · 2 home</span>
+  <span class="h">const goalCode = pow[R] - 1;   <span class="c">// everyone home</span></span>
+  <span class="k">while</span> (heap.size) {
+    <span class="k">const</span> [d, key] = heap.pop();
+    <span class="k">if</span> (pos === q.depot && code === goalCode)
+      <span class="k">return</span> { par: d, path };
+    ...
+<span class="c">// server: every finished route is replayed</span>
+<span class="h">checkRoute(puzzle, route)</span> <span class="c">// illegal / out of fuel → rejected</span></div>
+  <div class="card" id="s6a" style="left:1210px; top:300px; width:560px; padding:30px 34px;">
+    <div class="bungee" style="font-size:64px; color:var(--green);">13 / 13</div>
+    <div style="font-weight:800; font-size:28px; margin-top:4px;">tests passing</div>
+    <div class="sub" style="font-size:22px; margin-top:8px;">28 days generated & proven solvable · random play never beats par · cheating routes refused</div>
+  </div>
+  <div class="card" id="s6b" style="left:1210px; top:600px; width:560px; padding:26px 34px;">
+    <div style="font-weight:800; font-size:26px;">Redis · Realtime · Scheduler<br>Triggers · Menu actions · Flair</div>
+    <div class="sub" style="font-size:22px; margin-top:8px;">React + Hono on Devvit Web, no external services</div>
+  </div>
+</div>
+
+<!-- S7 close -->
+<div class="scene" id="s7">
+  <div class="abs" style="left:0; right:0; top:300px; text-align:center;">
+    <div class="bungee" id="s7logo" style="font-size:200px; line-height:1;">TAP-<span style="color:var(--red)">TAP</span></div>
+    <div class="stripes" id="s7bar" style="height:18px; width:820px; border-radius:9px; margin:18px auto 0;"></div>
+    <div class="sub" id="s7s" style="margin-top:34px; font-size:44px; color:var(--ink); font-weight:800;">A new route every day, together.</div>
+    <div class="sub" id="s7u" style="margin-top:18px; font-size:26px;">Reddit Game of the Day · Devvit Web · github.com/bastien509/tap-tap</div>
+  </div>
+</div>
+
+<div id="cap"></div>
+<div id="chapters">
+  <div class="ch"><div class="tr"><i id="cb0"></i></div><div class="nm">The idea</div></div>
+  <div class="ch"><div class="tr"><i id="cb1"></i></div><div class="nm">Daily play</div></div>
+  <div class="ch"><div class="tr"><i id="cb2"></i></div><div class="nm">Community</div></div>
+  <div class="ch"><div class="tr"><i id="cb3"></i></div><div class="nm">Built on Devvit</div></div>
+</div>
+<div id="fade"></div>
+</div>
+<script src="timeline.js"></script>
+</body>
+</html>

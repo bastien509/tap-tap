@@ -1,0 +1,9 @@
+[
+ {"id": "v1_hook", "part": "story", "text": "Every morning in Haiti, a tap-tap driver solves a puzzle: who to pick up first, and how to get everyone home without wasting gas."},
+ {"id": "v2_daily", "part": "play", "text": "Tap-Tap turns it into a daily game on Reddit: one new city every day, the same for everyone."},
+ {"id": "v3_play", "part": "play", "text": "Drag the bus through the streets. Riders hop on, but there are only two seats, so the order is the puzzle. Mud costs double, arrows are one way, and fuel runs out."},
+ {"id": "v4_city", "part": "together", "text": "Finish, and the city lights up with every route your community drove today. Check your rank, and share your result in the comments."},
+ {"id": "v5_ugc", "part": "together", "text": "Streaks earn flair, and players build their own neighbourhoods. The most upvoted becomes Sunday's puzzle."},
+ {"id": "v6_proof", "part": "built", "text": "A solver proves every city is fair and finds the exact par, and the server replays every route, so nobody can cheat."},
+ {"id": "v7_close", "part": "built", "text": "Tap-Tap. A new route every day, together."}
+]
